@@ -279,8 +279,8 @@ html{scroll-padding-top:72px}
     <p>Each story is one record. Paste a JSON list below to preview the library. In the live site these records will come from a real database.</p>
     <pre>{"goal":"energy","title":"Short headline","quote":"First-person story, no diagnoses",
  "name":"Maria G.","duration":"6 months","associate":false,
- "consentDate":"2026-12-01","source":"customer | realredoxresults (permission on file)","video":""}</pre>
-    <p class="note">Goals: energy, active, skin, aging, routine. A story without a consentDate won't display.</p>
+ "consentDate":"2026-12-01","status":"approved","source":"customer | realredoxresults (permission on file)","video":""}</pre>
+    <p class="note">Goals: energy, active, skin, aging, routine. A story displays only with a consentDate and status "approved".</p>
     <textarea id="paste" aria-label="Paste story records as JSON"></textarea>
     <div class="row"><button class="btn pri" id="load" type="button">Preview stories</button><button class="btn sec" id="reset" type="button">Reset to empty slots</button></div>
     <p class="note" id="pasteMsg" aria-live="polite"></p>
@@ -305,6 +305,9 @@ const GOALS=[["all","All stories"],["energy","Energy and vitality"],["active","A
 const label=g=>(GOALS.find(x=>x[0]===g)||[,g])[1];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const SLOTS=GOALS.slice(1).map(([g,l])=>({goal:g,slot:true,title:"Story slot: "+l,quote:"Reserved for a first-person story about "+l.toLowerCase()+", from a customer or the RealRedoxResults library with permission.",name:"Awaiting a consented story"}));
+const norm=s=>({goal:s.goal,title:s.title||"",quote:s.quote||"",name:s.name||"",duration:s.duration||"",associate:!!s.associate,video:/^https?:\/\//.test(s.video||"")?s.video:""});
+const live=s=>s&&s.consentDate&&s.status==="approved"&&GOALS.some(x=>x[0]===s.goal&&x[0]!=="all");
+const embed=u=>{let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{11})/);if(m)return"https://www.youtube-nocookie.com/embed/"+m[1];m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/);if(m)return"https://player.vimeo.com/video/"+m[1];return""};
 let data=SLOTS,goal="all";
 try{const h=localStorage.getItem("ro-goal");if(h&&GOALS.some(x=>x[0]===h))goal=h}catch(e){}
 const chips=document.getElementById("chips"),grid=document.getElementById("grid"),q=document.getElementById("q");
@@ -316,13 +319,15 @@ function draw(){
     <span class="g">${esc(label(s.goal))}</span>
     <h3>${esc(s.title)}</h3>
     <blockquote>${esc(s.quote)}</blockquote>
-    ${s.video?`<a href="${esc(s.video)}">Watch the video</a>`:""}
+    ${s.video?(embed(s.video)?`<button class="btn sec play" type="button" data-src="${esc(embed(s.video))}">Watch the video</button>`:`<a href="${esc(s.video)}">Watch the video</a>`):""}
     <div class="who">${esc(s.name)}${s.duration?" · "+esc(s.duration):""}${s.associate?" · ASEA associate / connected to us":""}</div>
   </article>`).join(""):`<div class="empty">No stories match yet. Try another goal or clear the search.</div>`;
 }
 chips.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;goal=b.dataset.g;try{localStorage.setItem("ro-goal",goal)}catch(err){}drawChips();draw()});
 q.addEventListener("input",draw);
 drawChips();draw();
+grid.addEventListener("click",e=>{const b=e.target.closest(".play");if(!b)return;const f=document.createElement("iframe");f.src=b.dataset.src;f.title="Story video";f.allow="fullscreen; picture-in-picture";f.loading="lazy";f.style.cssText="width:100%;aspect-ratio:16/9;border:0;border-radius:12px";b.replaceWith(f)});
+fetch("stories.json").then(r=>r.ok?r.json():[]).then(arr=>{const ok=Array.isArray(arr)?arr.filter(live):[];if(ok.length){data=ok.map(norm);draw()}}).catch(()=>{});
 
 document.getElementById("goalSel").innerHTML=`<option value="">Choose one</option>`+GOALS.slice(1).map(([g,l])=>`<option value="${g}">${esc(l)}</option>`).join("");
 
@@ -340,9 +345,9 @@ document.getElementById("load").addEventListener("click",()=>{
   try{
     const arr=JSON.parse(document.getElementById("paste").value);
     if(!Array.isArray(arr))throw new Error("Paste a list: [ {...}, {...} ]");
-    const ok=arr.filter(s=>s&&s.consentDate&&GOALS.some(x=>x[0]===s.goal&&x[0]!=="all"));
-    data=ok.map(s=>({goal:s.goal,title:s.title||"",quote:s.quote||"",name:s.name||"",duration:s.duration||"",associate:!!s.associate,video:/^https?:\/\//.test(s.video||"")?s.video:""}));
-    m.textContent=`Loaded ${ok.length} of ${arr.length} stories. ${arr.length-ok.length} were skipped for a missing consent date or unknown goal.`;
+    const ok=arr.filter(live);
+    data=ok.map(norm);
+    m.textContent=`Loaded ${ok.length} of ${arr.length} stories. ${arr.length-ok.length} were skipped: not approved, no consent date, or unknown goal.`;
     goal="all";drawChips();draw();
   }catch(err){m.textContent="Couldn't read that: "+err.message}
 });
