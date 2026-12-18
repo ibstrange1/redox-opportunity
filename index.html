@@ -46,7 +46,7 @@ html{scroll-padding-top:72px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i></i>Redox Opportunity</a>
   <nav aria-label="Main">
-    <a href="#learn">Learn</a><a href="#evidence">Evidence</a><a href="#stories">Stories</a><a href="#library" class="openlib">Story library</a><a href="#start">Get started</a><a href="#about">About us</a><a href="#share">Share your story</a>
+    <a href="#learn">Learn</a><a href="#evidence">Evidence</a><a href="#stories">Stories</a><a href="#library" class="openlib">Story library</a><a href="#start">Get started</a><a href="#products">Products</a><a href="#about">About us</a><a href="#share">Share your story</a>
   </nav>
 </div></header>
 
@@ -125,6 +125,11 @@ html{scroll-padding-top:72px}
 .ev th{font:700 14px Manrope,sans-serif;background:var(--teal);color:#fff}
 .ev tr:last-child td{border-bottom:0}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap}
+.src{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px}
+.src>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.src ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.src a{font-weight:600}.src span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:800px){.src{grid-template-columns:1fr}}
 .t-mixed{background:#fde3dc;color:#8a2a17}.t-lab{background:#dcefee;color:#0b4b57}.t-none{background:#eceff0;color:#3b4b50}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:600;white-space:normal}.stack td:empty{display:none}}
 </style>
@@ -141,6 +146,22 @@ html{scroll-padding-top:72px}
     </tbody>
   </table>
   <p class="note">Draft summary for review. Chuck and Shayla should confirm every row against the original papers before launch.</p>
+  <div class="src">
+    <div>
+      <h3>Independent research</h3>
+      <ul>
+        <li><a href="https://pubmed.ncbi.nlm.nih.gov/?term=redox+signaling" target="_blank" rel="noopener">PubMed: published studies on redox signaling</a><span>The U.S. National Library of Medicine's search engine. These studies are about redox biology in general, not about ASEA's products.</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>From ASEA</h3>
+      <ul>
+        <li><a href="https://www.aseaglobal.com/en-US/redox-cell-signaling" target="_blank" rel="noopener">What are redox signaling molecules?</a><span>ASEA's own explainer.</span></li>
+        <li><a href="https://www.aseaglobal.com/en-US/science-overview" target="_blank" rel="noopener">ASEA's science overview</a><span>How the company describes its technology and testing.</span></li>
+        <li><a href="https://mediafilelibrary.myasealive.com/src/media/xmfl/file/Nrf2.pdf" target="_blank" rel="noopener">White paper: redox signaling molecules and the NRF2 pathway (PDF)</a><span>Company-produced, not an independent peer-reviewed study.</span></li>
+      </ul>
+    </div>
+  </div>
 </div></section>
 
 <style>
@@ -222,9 +243,55 @@ dialog.lib-d::backdrop{background:rgba(6,30,36,.6)}
     <div class="opt">
       <h3>Try the products</h3>
       <p>Buy directly from ASEA through our associate store. ASEA's return policy applies. We'll send you a simple guide for your first 30 days.</p>
-      <a class="btn sec" href="https://shop.aseaglobal.com/info?cartSharingId=7F0IBAE0S1AS78H&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">Visit the ASEA store</a>
+      <a class="btn sec" href="#products">See the products</a>
     </div>
   </div>
+</div></section>
+
+<style>
+.prod{background:var(--aqua)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:24px}
+.pgroup{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pgroup p{margin:0}
+.plinks{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:8px}
+.plinks a{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;text-decoration:none;font-weight:600}
+.plinks a:hover{border-color:var(--coral)}
+.plinks a::after{content:"↗";color:var(--coral)}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="band prod" id="products"><div class="wrap">
+  <h2>Products</h2>
+  <p>Each link opens ASEA's online store with that item already in the cart. Nothing is charged until you review and check out, and ASEA's return policy applies. Not sure where to start? <a href="https://calendly.com/redoxhealthycells" target="_blank" rel="noopener">Book a quick call</a> and ask.</p>
+  <div class="pgrid">
+    <div class="pgroup">
+      <h3>Retail</h3>
+      <p>Buy a single product at the regular price, with no account or commitment.</p>
+      <ul class="plinks">
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=7F0IBAE0S1AS78H&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">ASEA Redox</a></li>
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=DDC1S1ESS110788&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">ASEA RedoxGold</a></li>
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=7F0ISA5SSAAS7H8&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">RENU 28 skin gel</a></li>
+      </ul>
+    </div>
+    <div class="pgroup">
+      <h3>Wholesale</h3>
+      <p>Lower member pricing for people who reorder regularly. Check the account and ordering terms at checkout before you buy.</p>
+      <ul class="plinks">
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=GF09AAE0SA107H8&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">ASEA Redox</a></li>
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=DB8SF1500AASG8H&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">ASEA RedoxGold</a></li>
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=G6SH915SS1AS7H8&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">RENU 28 skin gel</a></li>
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=G6SH5A500AAS7HH&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">Deluxe Essentials pack</a></li>
+      </ul>
+    </div>
+    <div class="pgroup">
+      <h3>Starter packs</h3>
+      <p>Bundles for households that want to try several products at once. Open the cart to see exactly what each pack includes before you buy.</p>
+      <ul class="plinks">
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=76SH3A5SSAA0G8H&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">Family Starter Pack</a></li>
+        <li><a href="https://shop.aseaglobal.com/info?cartSharingId=GFS841E0SA10788&amp;st=sc&amp;sn=cl" target="_blank" rel="noopener">Deluxe Starter Pack</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">We're independent ASEA associates and earn a commission on these purchases. These products are not intended to diagnose, treat, cure, or prevent any disease.</p>
 </div></section>
 
 <style>
@@ -318,7 +385,7 @@ footer strong{color:#fff}
   <p><strong>Redox Opportunity</strong> is run by Chuck and Shayla Grijalva, independent ASEA associates. This is not an official ASEA website, and we earn commissions on purchases made through our links.</p>
   <p>These statements have not been evaluated by the Food and Drug Administration. These products are not intended to diagnose, treat, cure, or prevent any disease. Information on this site is educational and is not medical advice. Consult your healthcare provider before starting any supplement, especially if you are pregnant, nursing, taking medication, or managing a medical condition.</p>
   <p>Testimonials reflect individual experiences and are not typical or guaranteed results. Any discussion of the business opportunity is subject to ASEA's income disclosure statement; most participants in direct selling earn little or no income.</p>
-  <p>© 2026 Redox Opportunity · <a href="#about">Contact</a> · <a href="#share">Share your story</a></p>
+  <p>© 2026 Redox Opportunity · <a href="https://calendly.com/redoxhealthycells" target="_blank" rel="noopener">Book a call</a> · <a href="#products">Products</a> · <a href="#share">Share your story</a></p>
 </div></footer>
 
 <script>
