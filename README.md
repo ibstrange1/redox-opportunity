@@ -7,7 +7,7 @@ Import this repo into Vercel (Framework preset: **Other**, no build command, out
 
 ## Before launch
 - [ ] Remove `<meta name="robots" content="noindex">` from `index.html`
-- [ ] Add Chuck's Calendly link (the `#cal` button)
+- [x] Calendly link (calendly.com/redoxhealthycells)
 - [ ] Swap in their personal ASEA store link
 - [ ] Fill in Location in the About section
 - [ ] Have Dr. Lynn review the evidence table, and confirm each row against the original papers
