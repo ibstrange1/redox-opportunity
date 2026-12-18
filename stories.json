@@ -1,8 +1,14 @@
 [
- {"goal":"energy","title":"Skeptic turned believer",
-  "quote":"Placeholder for testing. Replace with a short first-person quote about energy and daily life, with no diagnoses, injuries or medications, after someone watches the video.",
-  "name":"Lynn & Danielle","duration":"","associate":false,
-  "video":"https://realredoxresults.com/video-details/rrr-1/",
-  "consentDate":"2026-12-10","status":"approved",
-  "source":"realredoxresults #1 (owner permission per Chuck, 2026-12-10). TEST RECORD: the video's own title card leads with a head-injury claim; individual consent not confirmed. Do not merge as is."}
+ {
+  "goal": "energy",
+  "title": "Better balance and energy",
+  "quote": "Placeholder for testing. Replace with a short first-person quote about energy and daily life, with no diagnoses, injuries or medications, after someone watches the video.",
+  "name": "Cathy",
+  "duration": "",
+  "associate": false,
+  "video": "https://realredoxresults.com/video-details/rrr-22/",
+  "consentDate": "2026-12-10",
+  "status": "approved",
+  "source": "realredoxresults #22 (owner permission per Chuck, 2026-12-10). TEST RECORD: title card is clean, video not yet watched; individual consent not confirmed. Do not merge as is."
+ }
 ]
