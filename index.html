@@ -46,7 +46,7 @@ html{scroll-padding-top:72px}
 <header class="top"><div class="wrap">
   <a class="logo" href="#top"><i></i>Redox Opportunity</a>
   <nav aria-label="Main">
-    <a href="#learn">Learn</a><a href="#evidence">Evidence</a><a href="#stories">Stories</a><a href="#start">Get started</a><a href="#about">About us</a><a href="#share">Share your story</a>
+    <a href="#learn">Learn</a><a href="#evidence">Evidence</a><a href="#stories">Stories</a><a href="#library" class="openlib">Story library</a><a href="#start">Get started</a><a href="#about">About us</a><a href="#share">Share your story</a>
   </nav>
 </div></header>
 
@@ -161,6 +161,30 @@ html{scroll-padding-top:72px}
 <section class="band lib" id="stories"><div class="wrap">
   <h2>Real experiences, sorted by goal</h2>
   <p>People who use these products tell their stories in their own words. We sort stories by what people were hoping to improve in daily life, never by diagnosis, and we publish each one only with the person's written consent.</p>
+<style>
+.libcta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:center;background:var(--teal);color:#eaf6f5;border-radius:20px;padding:clamp(20px,3vw,32px);margin:24px 0 8px}
+.libcta h3{color:#fff;font-size:24px}.libcta p{margin:0;color:#cfe7e5}
+@media(max-width:700px){.libcta{grid-template-columns:1fr}}
+dialog.lib-d{max-width:min(520px,92vw);border:0;border-radius:20px;padding:28px;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog.lib-d::backdrop{background:rgba(6,30,36,.6)}
+.lib-d ol{padding-left:1.2em;margin:12px 0}.lib-d li{margin:6px 0}
+.pw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:12px;background:var(--aqua)}
+.pw code{font:700 20px ui-monospace,monospace;letter-spacing:.04em;flex:1 1 auto}
+.lib-d .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
+</style>
+  <div class="libcta" id="library">
+    <div><h3>Watch the Real Redox Results video library</h3><p>Video stories from people across the ASEA community, hosted on a separate password-protected site. We'll give you the password and open it for you.</p></div>
+    <button class="btn pri openlib" type="button">Open the story library</button>
+  </div>
+  <dialog class="lib-d" id="libDlg" aria-labelledby="libT">
+    <button class="x" type="button" data-close aria-label="Close">&times;</button>
+    <h3 id="libT">Opening the story library</h3>
+    <ol><li>Copy the password below.</li><li>Click <strong>Open library</strong>. It opens in a new tab.</li><li>Paste the password into the box on that page.</li></ol>
+    <div class="pw"><code id="pwTxt"></code><button class="btn sec" type="button" id="pwCopy">Copy</button></div>
+    <p class="note">These are personal experiences, not typical results or medical evidence, and the library isn't run by us. Talk with your own clinician about any health condition.</p>
+    <div class="acts"><a class="btn pri" id="libGo" target="_blank" rel="noopener">Open library</a><button class="btn sec" type="button" data-close>Close</button></div>
+  </dialog>
   <div class="bar" role="toolbar" aria-label="Filter stories">
     <div id="chips" style="display:contents"></div>
     <input type="search" id="q" placeholder="Search stories" aria-label="Search stories">
@@ -351,6 +375,14 @@ document.getElementById("load").addEventListener("click",()=>{
     goal="all";drawChips();draw();
   }catch(err){m.textContent="Couldn't read that: "+err.message}
 });
+// Story library pop-up. Change the password here if the library owner changes it.
+const LIB={url:"https://realredoxresults.com/",pw:"redox"};
+const dlg=document.getElementById("libDlg"),pwBtn=document.getElementById("pwCopy");
+document.getElementById("pwTxt").textContent=LIB.pw;document.getElementById("libGo").href=LIB.url;
+document.querySelectorAll(".openlib").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();pwBtn.textContent="Copy";if(dlg.showModal)dlg.showModal();else window.open(LIB.url,"_blank")}));
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))dlg.close()});
+pwBtn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(LIB.pw);pwBtn.textContent="Copied"}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById("pwTxt"));const s=getSelection();s.removeAllRanges();s.addRange(r);pwBtn.textContent="Selected, press Ctrl+C"}});
+document.getElementById("libGo").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(LIB.pw)}catch(err){}});
 document.getElementById("reset").addEventListener("click",()=>{data=SLOTS;document.getElementById("pasteMsg").textContent="";draw()});
 }
 </script>
