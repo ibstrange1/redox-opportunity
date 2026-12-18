@@ -16,6 +16,10 @@ Import this repo into Vercel (Framework preset: **Other**, no build command, out
 - [ ] Connect the email signup and story form to a real backend; both are prototypes and save nothing
 - [ ] Add an opportunity page that links to ASEA's income disclosure statement
 - [ ] Point the DNS for redox-opportunity.com at Vercel (redoxeducation.com keeps forwarding to Zoom)
+- [ ] At cutover, have Chuck delete the Linktree page (linktr.ee/redox_opportunity) or cut it down to one link to the new site. The linktr.ee address stays live after the DNS change, and it still shows the library password and the condition-titled videos
+- [ ] Choose the real story-library access word (the preview uses `healthycells`), re-encrypt it with `node tools/lock_library_password.mjs "<word>" "<password>"`, and only ever give it out on calls
+- [ ] Replace or remove the test story in `stories.json` (library #22): watch the video, write the quote, and confirm the person's own consent
+- [ ] Add LinkedIn and Facebook links once Chuck sends the URLs
 
 ## Importing stories from RealRedoxResults
 1. On the library's WordPress site, an admin runs **Tools > Export > All content** and sends the `.xml` file.
