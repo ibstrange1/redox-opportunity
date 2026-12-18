@@ -195,16 +195,24 @@ dialog.lib-d::backdrop{background:rgba(6,30,36,.6)}
 .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;background:none;color:var(--ink);font-size:26px;cursor:pointer}
 </style>
   <div class="libcta" id="library">
-    <div><h3>Watch the Real Redox Results video library</h3><p>Video stories from people across the ASEA community, hosted on a separate password-protected site. We'll give you the password and open it for you.</p></div>
-    <button class="btn pri openlib" type="button">Open the story library</button>
+    <div><h3>Watch the Real Redox Results video library</h3><p>Video stories from people across the ASEA community, hosted on a separate password-protected site. Access is by request: Chuck gives you an access word on a quick call, along with some context on what the videos are and aren't.</p></div>
+    <button class="btn pri openlib" type="button">Request access</button>
   </div>
   <dialog class="lib-d" id="libDlg" aria-labelledby="libT">
     <button class="x" type="button" data-close aria-label="Close">&times;</button>
-    <h3 id="libT">Opening the story library</h3>
+    <div id="libLock">
+      <h3 id="libT">Story library access</h3>
+      <p>Enter the access word Chuck gave you. Don't have one? <a href="https://calendly.com/redoxhealthycells" target="_blank" rel="noopener">Book a quick call</a> and ask for it.</p>
+      <form id="lockForm" class="pw"><input id="lockWord" autocomplete="off" required aria-label="Access word" placeholder="Access word" style="flex:1 1 160px;min-height:44px;font-size:16px;padding:0 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn pri" type="submit">Unlock</button></form>
+      <p class="note" id="lockMsg" aria-live="polite"></p>
+    </div>
+    <div id="libOpen" hidden>
+    <h3>Opening the story library</h3>
     <ol><li>Copy the password below.</li><li>Click <strong>Open library</strong>. It opens in a new tab.</li><li>Paste the password into the box on that page.</li></ol>
     <div class="pw"><code id="pwTxt"></code><button class="btn sec" type="button" id="pwCopy">Copy</button></div>
     <p class="note">These are personal experiences, not typical results or medical evidence, and the library isn't run by us. Talk with your own clinician about any health condition.</p>
     <div class="acts"><a class="btn pri" id="libGo" target="_blank" rel="noopener">Open library</a><button class="btn sec" type="button" data-close>Close</button></div>
+    </div>
   </dialog>
   <div class="bar" role="toolbar" aria-label="Filter stories">
     <div id="chips" style="display:contents"></div>
@@ -441,12 +449,28 @@ document.getElementById("load").addEventListener("click",()=>{
   }catch(err){m.textContent="Couldn't read that: "+err.message}
 });
 // Story library pop-up. Change the password here if the library owner changes it.
-const LIB={url:"https://realredoxresults.com/",pw:"redox"};
+// The password is stored encrypted with the access word (see tools/lock_library_password.mjs).
+const LOCK={salt:"/6y7qprxyEilp7XQ6rFI0w==",iv:"k59jq9BqeJdruryR",ct:"xzAoyb+Tc7+P4oTK001G3Br5H7Lc"};
+const LIB={url:"https://realredoxresults.com/",pw:""};
 const dlg=document.getElementById("libDlg"),pwBtn=document.getElementById("pwCopy");
-document.getElementById("pwTxt").textContent=LIB.pw;document.getElementById("libGo").href=LIB.url;
+document.getElementById("libGo").href=LIB.url;
+const unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function unlock(word){
+  const enc=new TextEncoder(),c=crypto.subtle;
+  const base=await c.importKey("raw",enc.encode(word.trim().toLowerCase()),"PBKDF2",false,["deriveKey"]);
+  const key=await c.deriveKey({name:"PBKDF2",salt:unb64(LOCK.salt),iterations:200000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  return new TextDecoder().decode(await c.decrypt({name:"AES-GCM",iv:unb64(LOCK.iv)},key,unb64(LOCK.ct)));
+}
+function showOpen(){document.getElementById("pwTxt").textContent=LIB.pw;document.getElementById("libLock").hidden=true;document.getElementById("libOpen").hidden=false}
+try{const k=sessionStorage.getItem("ro-lib");if(k){LIB.pw=k;showOpen()}}catch(e){}
+document.getElementById("lockForm").addEventListener("submit",async e=>{
+  e.preventDefault();const m=document.getElementById("lockMsg");m.textContent="Checking…";
+  try{LIB.pw=await unlock(document.getElementById("lockWord").value);try{sessionStorage.setItem("ro-lib",LIB.pw)}catch(err){}m.textContent="";showOpen()}
+  catch(err){m.textContent="That access word doesn't match. Check the spelling, or book a call to get one."}
+});
 // Opens the pop-up for the whole library, or for one story's video page when the button has data-url.
 const libGo=document.getElementById("libGo");
-document.addEventListener("click",e=>{const b=e.target.closest(".openlib");if(!b)return;e.preventDefault();const u=b.dataset.url||LIB.url;libGo.href=u;pwBtn.textContent="Copy";if(dlg.showModal)dlg.showModal();else window.open(u,"_blank")});
+document.addEventListener("click",e=>{const b=e.target.closest(".openlib");if(!b)return;e.preventDefault();const u=b.dataset.url||LIB.url;libGo.href=u;pwBtn.textContent="Copy";if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","")});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))dlg.close()});
 pwBtn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(LIB.pw);pwBtn.textContent="Copied"}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById("pwTxt"));const s=getSelection();s.removeAllRanges();s.addRange(r);pwBtn.textContent="Selected, press Ctrl+C"}});
 document.getElementById("libGo").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(LIB.pw)}catch(err){}});
