@@ -1,1 +1,8 @@
-[]
+[
+ {"goal":"energy","title":"Test story: Real Redox Results video #1",
+  "quote":"Placeholder text for testing. Replace with a short first-person quote, with no diagnoses or medications, after someone watches the video.",
+  "name":"Real Redox Results library","duration":"","associate":false,
+  "video":"https://realredoxresults.com/video-details/rrr-1/",
+  "consentDate":"2026-12-10","status":"approved",
+  "source":"realredoxresults (owner permission per Chuck, 2026-12-10). TEST RECORD: individual consent and content review not done. Remove or finish before merging."}
+]

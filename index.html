@@ -408,7 +408,7 @@ function draw(){
     <span class="g">${esc(label(s.goal))}</span>
     <h3>${esc(s.title)}</h3>
     <blockquote>${esc(s.quote)}</blockquote>
-    ${s.video?(embed(s.video)?`<button class="btn sec play" type="button" data-src="${esc(embed(s.video))}">Watch the video</button>`:`<a href="${esc(s.video)}">Watch the video</a>`):""}
+    ${s.video?(embed(s.video)?`<button class="btn sec play" type="button" data-src="${esc(embed(s.video))}">Watch the video</button>`:/^https:\/\/(www\.)?realredoxresults\.com\//.test(s.video)?`<button class="btn sec openlib" type="button" data-url="${esc(s.video)}">Watch the video</button>`:`<a href="${esc(s.video)}" target="_blank" rel="noopener">Watch the video</a>`):""}
     <div class="who">${esc(s.name)}${s.duration?" · "+esc(s.duration):""}${s.associate?" · ASEA associate / connected to us":""}</div>
   </article>`).join(""):`<div class="empty">No stories match yet. Try another goal or clear the search.</div>`;
 }
@@ -444,7 +444,9 @@ document.getElementById("load").addEventListener("click",()=>{
 const LIB={url:"https://realredoxresults.com/",pw:"redox"};
 const dlg=document.getElementById("libDlg"),pwBtn=document.getElementById("pwCopy");
 document.getElementById("pwTxt").textContent=LIB.pw;document.getElementById("libGo").href=LIB.url;
-document.querySelectorAll(".openlib").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();pwBtn.textContent="Copy";if(dlg.showModal)dlg.showModal();else window.open(LIB.url,"_blank")}));
+// Opens the pop-up for the whole library, or for one story's video page when the button has data-url.
+const libGo=document.getElementById("libGo");
+document.addEventListener("click",e=>{const b=e.target.closest(".openlib");if(!b)return;e.preventDefault();const u=b.dataset.url||LIB.url;libGo.href=u;pwBtn.textContent="Copy";if(dlg.showModal)dlg.showModal();else window.open(u,"_blank")});
 dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest("[data-close]"))dlg.close()});
 pwBtn.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(LIB.pw);pwBtn.textContent="Copied"}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById("pwTxt"));const s=getSelection();s.removeAllRanges();s.addRange(r);pwBtn.textContent="Selected, press Ctrl+C"}});
 document.getElementById("libGo").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(LIB.pw)}catch(err){}});
