@@ -8,7 +8,7 @@ Import this repo into Vercel (Framework preset: **Other**, no build command, out
 ## Before launch
 - [ ] Remove `<meta name="robots" content="noindex">` from `index.html`
 - [x] Calendly link (calendly.com/redoxhealthycells)
-- [ ] Swap in their personal ASEA store link
+- [x] ASEA store link (shared-cart link from Chuck)
 - [ ] Fill in Location in the About section
 - [ ] Have Dr. Lynn review the evidence table, and confirm each row against the original papers
 - [x] Library owner's permission to use RealRedoxResults stories (confirmed by Chuck, 2026-12-10)
