@@ -5,17 +5,25 @@ Educational site for Chuck Grijalva, RRT, and Shayla Grijalva, RN, who are indep
 ## Deploy
 Import this repo into Vercel (Framework preset: **Other**, no build command, output directory = root). Every push to `main` redeploys.
 
-## Before launch
-- [ ] Remove `<meta name="robots" content="noindex">` from `index.html`
-- [x] Calendly link (calendly.com/redoxhealthycells)
-- [x] ASEA store link (shared-cart link from Chuck)
-- [ ] Fill in Location in the About section
-- [ ] Have Dr. Lynn review the evidence table, and confirm each row against the original papers
-- [x] Library owner's permission to use RealRedoxResults stories (confirmed by Chuck, 2026-12-10)
-- [ ] Confirm the library's consent forms cover republishing on this site, or get new consent
-- [ ] Connect the email signup and story form to a real backend; both are prototypes and save nothing
-- [ ] Add an opportunity page that links to ASEA's income disclosure statement
-- [ ] Point the DNS for redox-opportunity.com at Vercel (redoxeducation.com keeps forwarding to Zoom)
+## Launch checklist
+Done in PR 1:
+- [x] Calendly link, store links and evidence sources
+- [x] Evidence table checked against the studies (2026-12-21); sources are listed under the table
+- [x] Unfinished parts hidden: the email signup, the story form, the editor tools and the Location field
+- [x] `noindex` removed
+
+Before or at cutover:
+- [ ] Chuck sets the story-library access word privately: open `/tools/set-access-word.html` on the deployed site, make the code, and paste the code (never the word) into the project chat. Until then, the site uses a placeholder word that this public README's history reveals
+- [ ] Chuck sends a link to an empty store cart for a general "Visit the store" button (all current links open preloaded carts)
+- [ ] In Vercel, add redox-opportunity.com and www.redox-opportunity.com to the project
+- [ ] In GoDaddy, turn off the domain forwarding to Linktree, then add the DNS records Vercel shows (redoxeducation.com keeps forwarding to Zoom)
+- [ ] At cutover, Chuck deletes the Linktree page (linktr.ee/redox_opportunity) or cuts it down to one link to the new site. The linktr.ee address stays live after the DNS change, and it still shows the library password and the condition-titled videos
+
+Later:
+- [ ] Connect a story form and email signup to a real backend, then bring them back (they're in git history)
+- [ ] An opportunity page that links ASEA's income disclosure statement, before any business content goes on the site
+- [ ] Location and the LinkedIn and Facebook links, once Chuck sends them
+- [ ] Customer stories, collected with the storyteller handout and written consent
 
 ## Importing stories from RealRedoxResults
 1. On the library's WordPress site, an admin runs **Tools > Export > All content** and sends the `.xml` file.
